@@ -1,0 +1,13 @@
+{
+  "nom": "QGIS Service",
+  "depot": "https://github.com/nic01asFr/Qgis-sspcloud",
+  "base": "/Qgis-sspcloud/",
+  "pages": [
+    {
+      "lang": "fr",
+      "fichier": "index.html",
+      "chemin": "",
+      "description": "QGIS Service sur SSPCloud : bureau QGIS dans le navigateur, agent IA qui agit sur le projet, études et livrables — installable en quelques minutes."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# QGIS Service
+
+> QGIS Service sur SSPCloud : bureau QGIS dans le navigateur, agent IA qui agit sur le projet, études et livrables — installable en quelques minutes.
+
+- Dépôt / Repository: https://github.com/nic01asFr/Qgis-sspcloud
+- Vitrine (fr): https://nic01asfr.github.io/Qgis-sspcloud/
+- Hub: https://nic01asfr.github.io/ · https://nic01asfr.github.io/api/reseau.json
+
+La documentation technique est dans le README du dépôt. / The technical documentation is in the repository README.
