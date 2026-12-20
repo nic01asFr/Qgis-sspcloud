@@ -1,0 +1,377 @@
+{
+  "moteur": 1,
+  "slug": "qgis-sspcloud",
+  "nom": "QGIS Service",
+  "depot": "nic01asFr/Qgis-sspcloud",
+  "base": "/Qgis-sspcloud/",
+  "registre": "technique",
+  "hote": "qgis",
+  "licence": "Licence Ouverte 2.0",
+  "techs": [
+    "sspcloud",
+    "qgis"
+  ],
+  "maj": "2026-12-20",
+  "inventaire": [],
+  "image": {
+    "src": "assets/desk.webp",
+    "alt": {
+      "fr": "Le bureau : QGIS Desktop et la conversation avec l’agent côte à côte, sur une étude de potentiel éolien.",
+      "en": "The desk: QGIS Desktop and the conversation with the agent side by side, on a wind potential study."
+    },
+    "largeur": 1718,
+    "hauteur": 1179
+  },
+  "fr": {
+    "titre": "QGIS Service : bureau QGIS, agent IA et études sur SSPCloud",
+    "description": "Un bureau QGIS dans le navigateur, un agent IA qui agit sur le projet, des études et des livrables, sur SSPCloud, installable en quelques minutes.",
+    "sur": "Bureau dans le navigateur",
+    "h1": "Un bureau QGIS et un agent IA, dans le navigateur",
+    "chapo": "Un bureau QGIS dans le navigateur, un agent IA qui agit sur le projet, des études et des livrables, sur SSPCloud, installable en quelques minutes.",
+    "actions": [
+      {
+        "texte": "Démarrer",
+        "href": "#s-demarrer-3"
+      },
+      {
+        "texte": "Code source",
+        "href": "https://github.com/nic01asFr/Qgis-sspcloud"
+      }
+    ],
+    "sections": [
+      {
+        "slot": "promesse",
+        "titre": "La carte et l’agent dans le même écran",
+        "texte": [
+          "QGIS Service réunit trois pièces : un hub web (espace et bureau), un agent conversationnel branché sur les outils QGIS, et un QGIS Desktop démarré à la demande. Le travail se fait dans le navigateur ; les données et les études restent dans l’espace SSPCloud."
+        ],
+        "points": [
+          {
+            "titre": "Un vrai QGIS, pas une démo",
+            "texte": "QGIS Desktop dans le navigateur (noVNC), démarré à la demande et intégré au bureau : couches, outils, canevas, sans client lourd à installer."
+          },
+          {
+            "titre": "L’agent à côté de la carte",
+            "texte": "La conversation décale la carte au lieu d’ouvrir un autre onglet. L’agent appelle les outils QGIS et garde une mémoire par session, par étude et par personne."
+          },
+          {
+            "titre": "Des livrables publiables",
+            "texte": "Récits cartographiques, PDF, jeux de données : une adresse stable depuis le hub, avec une chaîne d’audit quand les traitements sont tracés."
+          },
+          {
+            "titre": "Une seule clé, une seule adresse",
+            "texte": "Une clé d’accès au hub (cookie de 90 jours) ; l’agent et le bureau QGIS passent par le hub, sans cookies croisés entre sous-domaines."
+          }
+        ]
+      },
+      {
+        "slot": "capacites",
+        "titre": "Ce qu’il permet",
+        "cartes": [
+          {
+            "titre": "Analyse géospatiale",
+            "texte": "QGIS Desktop complet et les outils QgisRemoteMCP, avec accès à l’IGN, à Géorisques, à OSM, aux DVF et à l’INSEE."
+          },
+          {
+            "titre": "Assistant IA",
+            "texte": "Conversation avec le modèle de langage de SSPCloud, appels aux outils QGIS, mémoire en trois couches : session, étude, personne."
+          },
+          {
+            "titre": "Publications",
+            "texte": "Récits cartographiques interactifs au style de l’État, PDF A4, jeux de données GeoJSON, à une adresse publique stable."
+          },
+          {
+            "titre": "Éditeur de documents",
+            "texte": "Un éditeur par blocs, enregistré au fil de l’eau, qui gère les écritures concurrentes de la personne et de l’agent."
+          },
+          {
+            "titre": "Connecteur MCP",
+            "texte": "Claude Desktop, Cursor, Cline ou claude.ai s’y branchent en Streamable HTTP, avec la clé du hub."
+          }
+        ]
+      },
+      {
+        "slot": "apercu",
+        "titre": "Espace, bureau, agent",
+        "galerie": [
+          {
+            "src": "assets/workspace.webp",
+            "alt": "L’espace : les études en cours, la reprise du bureau actif, les livrables publiés.",
+            "legende": "L’espace : une étude s’ouvre et le travail reprend."
+          },
+          {
+            "src": "assets/desk.webp",
+            "alt": "Le bureau : QGIS Desktop au centre, l’étude et le projet dans la barre de navigation.",
+            "legende": "Le bureau : le SIG de bureau, démarré quand il en faut un."
+          },
+          {
+            "src": "assets/agent.webp",
+            "alt": "L’agent seul : suggestions, historique et lien vers le bureau.",
+            "legende": "L’agent : conversation et appels d’outils vers QGIS et les catalogues de données."
+          }
+        ]
+      },
+      {
+        "slot": "demarrer",
+        "titre": "Démarrer",
+        "texte": [
+          "Sur datalab.sspcloud.fr, lancer un service Jupyter-python avec l’accès Kubernetes activé et le rôle admin (le rôle edit ne suffit pas), puis, dans un terminal, lancer la commande ci-dessous. En deux à trois minutes, le script déploie le hub, l’assistant et QGIS Desktop, enregistre le service dans Onyxia et affiche l’adresse et la clé d’accès, aussi consultable dans « Mes services »."
+        ],
+        "code": [
+          {
+            "titre": "Installer ou mettre à jour",
+            "texte": "curl -fsSL https://raw.githubusercontent.com/nic01asFr/Qgis-sspcloud/main/install.sh | bash"
+          },
+          {
+            "titre": "Savoir ce qui tourne",
+            "texte": "curl -s https://user-<idep>-qgis.user.lab.sspcloud.fr/version"
+          }
+        ],
+        "liens": [
+          {
+            "texte": "Installation pas à pas",
+            "href": "https://github.com/nic01asFr/Qgis-sspcloud/blob/main/QUICKSTART.md"
+          }
+        ]
+      },
+      {
+        "slot": "parcours",
+        "titre": "Le parcours",
+        "etapes": [
+          {
+            "titre": "Lancer l’installation",
+            "texte": "Un service Jupyter-python en rôle admin, un terminal, la commande d’installation ; les images viennent de GHCR."
+          },
+          {
+            "titre": "Arriver sur le bureau",
+            "texte": "Connexion avec la clé du hub ; l’espace, puis le bureau. QGIS se réveille quand il en faut un."
+          },
+          {
+            "titre": "Travailler avec l’agent",
+            "texte": "La conversation à côté de la carte : charger des couches, transformer, documenter ; l’agent agit par les outils."
+          },
+          {
+            "titre": "Publier",
+            "texte": "Assembler un livrable, le rendre public depuis le hub et le partager par une adresse stable."
+          }
+        ]
+      },
+      {
+        "slot": "journal",
+        "titre": "Nouveautés",
+        "journal": [
+          {
+            "date": "2026-09-20",
+            "texte": "Version 1.5.0 : une réponse figée s’interrompt et le dit, les longues conversations sont compactées, une mise à jour disponible est signalée et s’applique sans perte, les accès au stockage se renouvellent depuis le bureau."
+          },
+          {
+            "date": "2026-09-05",
+            "texte": "Version 1.4.0 : /version dit publiquement ce qui tourne (commit, chart, empreintes des trois images) ; l’installation sur une instance existante ne bloque plus."
+          }
+        ]
+      },
+      {
+        "slot": "savoir",
+        "titre": "À savoir",
+        "points": [
+          {
+            "titre": "Rôle Kubernetes",
+            "texte": "L’installation demande le rôle admin sur le service Jupyter qui la lance ; le rôle edit ne suffit pas."
+          },
+          {
+            "titre": "Mise en veille",
+            "texte": "QGIS Desktop se met en veille après deux heures sans usage et se réveille à la demande."
+          },
+          {
+            "titre": "Accès au stockage",
+            "texte": "Ils durent sept jours ; le bureau propose de les renouveler."
+          },
+          {
+            "titre": "Conversations longues",
+            "texte": "La fenêtre du modèle est de 131 072 jetons ; l’historique est compacté pour y tenir, et une réponse sans nouvelles pendant 90 secondes est interrompue en le disant."
+          },
+          {
+            "titre": "Licence",
+            "texte": "Licence Ouverte 2.0."
+          }
+        ]
+      }
+    ]
+  },
+  "en": {
+    "titre": "QGIS Service: QGIS desktop, AI agent and studies on SSPCloud",
+    "description": "A QGIS desktop in the browser, an AI agent acting on the project, studies and deliverables, on SSPCloud, installable in a few minutes.",
+    "sur": "Desktop in the browser",
+    "h1": "A QGIS desktop and an AI agent, in the browser",
+    "chapo": "A QGIS desktop in the browser, an AI agent acting on the project, studies and deliverables, on SSPCloud, installable in a few minutes.",
+    "actions": [
+      {
+        "texte": "Get started",
+        "href": "#s-demarrer-3"
+      },
+      {
+        "texte": "Source code",
+        "href": "https://github.com/nic01asFr/Qgis-sspcloud"
+      }
+    ],
+    "sections": [
+      {
+        "slot": "promesse",
+        "titre": "The map and the agent on the same screen",
+        "texte": [
+          "QGIS Service brings three pieces together: a web hub (workspace and desk), a conversational agent wired to the QGIS tools, and a QGIS Desktop started on demand. Work happens in the browser; data and studies stay in the SSPCloud namespace."
+        ],
+        "points": [
+          {
+            "titre": "A real QGIS, not a demo",
+            "texte": "QGIS Desktop in the browser (noVNC), started on demand and built into the desk: layers, tools, canvas, with no heavy client to install."
+          },
+          {
+            "titre": "The agent next to the map",
+            "texte": "The conversation shifts the map instead of opening another tab. The agent calls the QGIS tools and keeps a memory per session, per study and per person."
+          },
+          {
+            "titre": "Publishable deliverables",
+            "texte": "Story maps, PDFs, datasets: a stable address from the hub, with an audit trail when processing is traced."
+          },
+          {
+            "titre": "One key, one address",
+            "texte": "One hub access key (90-day cookie); the agent and the QGIS desktop go through the hub, with no cross-subdomain cookies."
+          }
+        ]
+      },
+      {
+        "slot": "capacites",
+        "titre": "What it does",
+        "cartes": [
+          {
+            "titre": "Geospatial analysis",
+            "texte": "Full QGIS Desktop and the QgisRemoteMCP tools, with access to IGN, Géorisques, OSM, DVF and INSEE."
+          },
+          {
+            "titre": "AI assistant",
+            "texte": "Conversation with SSPCloud’s language model, calls to the QGIS tools, three-layer memory: session, study, person."
+          },
+          {
+            "titre": "Publications",
+            "texte": "Interactive story maps in the French government style, A4 PDFs, GeoJSON datasets, at a stable public address."
+          },
+          {
+            "titre": "Document editor",
+            "texte": "A block editor, saved as it goes, which handles concurrent writes by the person and the agent."
+          },
+          {
+            "titre": "MCP connector",
+            "texte": "Claude Desktop, Cursor, Cline or claude.ai connect over Streamable HTTP, with the hub key."
+          }
+        ]
+      },
+      {
+        "slot": "apercu",
+        "titre": "Workspace, desk, agent",
+        "galerie": [
+          {
+            "src": "assets/workspace.webp",
+            "alt": "The workspace: ongoing studies, resuming the active desk, published deliverables.",
+            "legende": "The workspace: a study opens and work resumes."
+          },
+          {
+            "src": "assets/desk.webp",
+            "alt": "The desk: QGIS Desktop in the centre, the study and the project in the navigation bar.",
+            "legende": "The desk: the desktop GIS, started when one is needed."
+          },
+          {
+            "src": "assets/agent.webp",
+            "alt": "The agent on its own: suggestions, history and a link to the desk.",
+            "legende": "The agent: conversation and tool calls to QGIS and the data catalogues."
+          }
+        ]
+      },
+      {
+        "slot": "demarrer",
+        "titre": "Get started",
+        "texte": [
+          "On datalab.sspcloud.fr, start a Jupyter-python service with Kubernetes access enabled and the admin role (the edit role is not enough), then run the command below in a terminal. In two to three minutes, the script deploys the hub, the assistant and QGIS Desktop, registers the service in Onyxia and shows the address and the access key, also available in “My services”."
+        ],
+        "code": [
+          {
+            "titre": "Install or update",
+            "texte": "curl -fsSL https://raw.githubusercontent.com/nic01asFr/Qgis-sspcloud/main/install.sh | bash"
+          },
+          {
+            "titre": "Know what is running",
+            "texte": "curl -s https://user-<idep>-qgis.user.lab.sspcloud.fr/version"
+          }
+        ],
+        "liens": [
+          {
+            "texte": "Step-by-step installation",
+            "href": "https://github.com/nic01asFr/Qgis-sspcloud/blob/main/QUICKSTART.md"
+          }
+        ]
+      },
+      {
+        "slot": "parcours",
+        "titre": "How it works",
+        "etapes": [
+          {
+            "titre": "Run the installation",
+            "texte": "A Jupyter-python service with the admin role, a terminal, the installation command; images come from GHCR."
+          },
+          {
+            "titre": "Reach the desk",
+            "texte": "Sign in with the hub key; the workspace, then the desk. QGIS wakes up when one is needed."
+          },
+          {
+            "titre": "Work with the agent",
+            "texte": "The conversation next to the map: load layers, transform, document; the agent acts through the tools."
+          },
+          {
+            "titre": "Publish",
+            "texte": "Assemble a deliverable, make it public from the hub and share it through a stable address."
+          }
+        ]
+      },
+      {
+        "slot": "journal",
+        "titre": "What’s new",
+        "journal": [
+          {
+            "date": "2026-09-20",
+            "texte": "Version 1.5.0: a stalled answer is interrupted and says so, long conversations are compacted, an available update is shown and applied without loss, storage access is renewed from the desk."
+          },
+          {
+            "date": "2026-09-05",
+            "texte": "Version 1.4.0: /version publicly states what is running (commit, chart, digests of the three images); installing over an existing instance no longer blocks."
+          }
+        ]
+      },
+      {
+        "slot": "savoir",
+        "titre": "Good to know",
+        "points": [
+          {
+            "titre": "Kubernetes role",
+            "texte": "Installation requires the admin role on the Jupyter service that runs it; the edit role is not enough."
+          },
+          {
+            "titre": "Sleep",
+            "texte": "QGIS Desktop goes to sleep after two hours without use and wakes up on demand."
+          },
+          {
+            "titre": "Storage access",
+            "texte": "They last seven days; the desk offers to renew them."
+          },
+          {
+            "titre": "Long conversations",
+            "texte": "The model window is 131,072 tokens; the history is compacted to fit, and an answer silent for 90 seconds is interrupted, saying so."
+          },
+          {
+            "titre": "Licence",
+            "texte": "Open Licence 2.0."
+          }
+        ]
+      }
+    ]
+  }
+}

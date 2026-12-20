@@ -22,22 +22,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Smoke test vitrine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Construire et vérifier la vitrine
         run: |
-          set -euo pipefail
-          f=site/dist/index.html
-          test -f "$f"
-          grep -q "QGIS · Service" "$f"
-          grep -q 'id="promesse"' "$f"
-          grep -q 'id="parcours"' "$f"
-          grep -q 'id="journal"' "$f"
-          grep -q 'id="stack"' "$f"
-          grep -q -- "--qs-accent" "$f"
-          grep -q "nic01asFr/Qgis-sspcloud" "$f"
-          grep -q "admin" "$f"
-          grep -q "GHCR" "$f"
-          grep -q "GitHub" "$f"
-          echo "smoke OK"
+          node site/generate.mjs
+          node --test site/generate.test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist

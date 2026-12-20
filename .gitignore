@@ -28,3 +28,4 @@ kubeconfig*
 
 # Configuration MCP locale : chemins absolus du poste, jamais partageable
 .mcp.json
+site/dist/

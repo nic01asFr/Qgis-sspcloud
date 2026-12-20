@@ -1,13 +1,21 @@
-# Vitrine produit (GitHub Pages)
+# Vitrine
 
-Page publique déployée sur <https://nic01asfr.github.io/Qgis-sspcloud/>.
+La page publique du dépôt, en français et en anglais, sur le thème maison de nic01asFr.
 
-Installation documentée là (et dans `QUICKSTART.md`) : service **Onyxia
-Jupyter-python**, Kubernetes role **`admin`**, terminal, one-liner GitHub
-(`install.sh`). Chart `helm-repo/` sur GitHub, images **GHCR**. Pas GitLab.
+| Fichier | Rôle |
+|---|---|
+| `vitrine.json` | Le contenu, dans les deux langues, rangé par emplacements (promesse, aperçu, capacités, démarrer, à savoir…) |
+| `assets/` | Les images de la page |
+| `og.png` | L'image de partage (1200 x 630) |
+| `generate.mjs` | Construit la page dans le dossier de sortie |
+| `generate.test.mjs` | Les contrôles : fiche, langues, ton, chiffres, thème |
+| `maison/` | Le moteur commun des vitrines et le thème : copie à l'identique, ne pas modifier ici |
 
-- `dist/index.html` — HTML auto-contenu (charte `--qs-*` alignée sur `hub/hub/static/produit.css`)
-- `dist/captures/` — captures produit (workspace, desk, agent) + `apercu.jpg` à la racine pour Open Graph
-- Workflow : `.github/workflows/pages.yml` (artifact `site/dist` → GitHub Pages)
+```bash
+node site/generate.mjs
+node --test site/generate.test.mjs
+```
 
-Ne pas confondre avec `docs/` (documentation technique du dépôt).
+Un nombre annoncé dans la page s'écrit `{{cle}}` et se recompte dans le code (`inventaire`) : la construction échoue s'il a dérivé.
+La construction échoue aussi sur un ton personnel (« je », « tu », « vous »), une couleur écrite en dur, un texte sous 14 px,
+un emoji, une ancre ou un lien local mort, ou deux langues de structures différentes.
